@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mizan — Action Plan 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F8F6F1; color: #1A1A1A; padding: 2rem 1rem 4rem; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+
+  .hero { text-align: center; padding: 2.5rem 1rem 2rem; border-bottom: 1px solid #D4B06A; margin-bottom: 2.5rem; }
+  .hero-eye { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #B8973A; font-weight: 600; margin-bottom: .5rem; }
+  .hero-title { font-size: 36px; font-weight: 700; color: #1A1A1A; margin-bottom: .4rem; }
+  .hero-title span { color: #B8973A; }
+  .hero-sub { font-size: 14px; color: #6B6B6B; }
+
+  .progress-bar-wrap { background: #fff; border: 1px solid #E0D8C8; border-radius: 8px; padding: .85rem 1.25rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+  .pb-label { font-size: 12px; color: #6B6B6B; white-space: nowrap; }
+  .pb-bar { flex: 1; height: 8px; background: #E0D8C8; border-radius: 4px; overflow: hidden; }
+  .pb-fill { height: 100%; background: #B8973A; border-radius: 4px; transition: width .3s; }
+  .pb-num { font-size: 14px; font-weight: 600; color: #B8973A; white-space: nowrap; }
+
+  .phase { margin-bottom: 2.5rem; }
+  .phase-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; padding-bottom: .6rem; border-bottom: 2px solid #B8973A; }
+  .phase-badge { background: #1A1A1A; color: #B8973A; font-size: 11px; font-weight: 600; letter-spacing: .12em; padding: 4px 12px; border-radius: 4px; white-space: nowrap; text-transform: uppercase; }
+  .phase-title { font-size: 18px; font-weight: 600; color: #1A1A1A; }
+  .phase-period { font-size: 12px; color: #B8973A; margin-left: auto; white-space: nowrap; font-weight: 500; }
+
+  .phase-goal { background: #FBF6E9; border: 1px solid #D4B06A; border-radius: 6px; padding: .65rem 1rem; margin-bottom: 1rem; font-size: 13px; color: #5C3D0A; line-height: 1.6; }
+  .phase-goal strong { font-weight: 600; }
+
+  .task { display: grid; grid-template-columns: 26px 1fr auto; gap: .65rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid #EDE9E0; }
+  .task:last-child { border-bottom: none; }
+
+  .cb { width: 22px; height: 22px; border-radius: 5px; border: 2px solid #B8973A; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; transition: background .15s; background: white; }
+  .cb.done { background: #B8973A; border-color: #B8973A; }
+  .cb.done::after { content: ''; display: block; width: 5px; height: 9px; border: 2px solid white; border-top: none; border-left: none; transform: rotate(45deg) translateY(-1px); }
+
+  .task-body { min-width: 0; }
+  .task-title { font-size: 13.5px; font-weight: 500; color: #1A1A1A; margin-bottom: 2px; line-height: 1.4; }
+  .task-title.done-text { text-decoration: line-through; color: #A09880; }
+  .task-note { font-size: 12px; color: #6B6B6B; line-height: 1.5; }
+
+  .tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 3px; white-space: nowrap; align-self: start; margin-top: 2px; text-transform: uppercase; letter-spacing: .06em; }
+  .tag-now { background: #FCEBEB; color: #A32D2D; }
+  .tag-content { background: #EEEDFE; color: #3C3489; }
+  .tag-legal { background: #E6F1FB; color: #0C447C; }
+  .tag-money { background: #EAF3DE; color: #3B6D11; }
+  .tag-growth { background: #FBF6E9; color: #7A5F1A; }
+
+  .section-divider { border: none; border-top: 1px solid #E0D8C8; margin: 1.5rem 0; }
+
+  .footer { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #D4B06A; }
+  .footer-logo { font-size: 28px; font-weight: 700; color: #1A1A1A; letter-spacing: .1em; margin-bottom: 4px; }
+  .footer-logo span { color: #B8973A; }
+  .footer-sub { font-size: 11px; letter-spacing: .16em; color: #B8973A; text-transform: uppercase; margin-bottom: .5rem; }
+  .footer-tag { font-size: 13px; color: #6B6B6B; font-style: italic; }
+
+  @media print {
+    body { background: white; }
+    .cb { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-eye">Action Plan</div>
+    <div class="hero-title">مي<span>ز</span>ان — Mizan</div>
+    <div class="hero-sub">May 2026 → December 2026 · No rush. Steady. Sustainable.</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="pb-label">Overall Progress</div>
+    <div class="pb-bar"><div class="pb-fill" id="pbfill" style="width:0%"></div></div>
+    <div class="pb-num"><span id="pbdone">0</span> / <span id="pbtotal">0</span> tasks</div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 1</div>
+      <div class="phase-title">Foundation — Lock Everything In</div>
+      <div class="phase-period">May – June 2026</div>
+    </div>
+    <div class="phase-goal"><strong>Goal:</strong> Brand is live, platforms are set up, first 3 clients contacted. No revenue pressure — just build the base correctly.</div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Legal consultation — 1 session with a Qatar lawyer</div><div class="task-note">Confirm your position as a solo expert. Understand what's permitted without a commercial registration.</div></div><div class="tag tag-legal">Legal</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Review your employment contract for conflict of interest clause</div><div class="task-note">Look for: "competing activity", "outside employment", "conflict of interest". Know your limits before going public.</div></div><div class="tag tag-legal">Legal</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Brand email live — mizanarchqatar@gmail.com</div><div class="task-note">Dedicated brand email. All accounts use this. Never mix with personal or AMH email.</div></div><div class="tag tag-now">Done ✓</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">WhatsApp Business active with auto-reply</div><div class="task-note">Separate Qatar SIM. Auto-reply in Gulf Arabic. Test from another number before going live.</div></div><div class="tag tag-now">Done ✓</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Instagram @mizanarchitecture live with 6 posts</div><div class="task-note">Arabic bio, WhatsApp link, professional profile image. First carousel published.</div></div><div class="tag tag-now">Done ✓</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">All platform handles reserved</div><div class="task-note">Facebook, Threads, TikTok, LinkedIn — same handle. Reserved even if not yet active.</div></div><div class="tag tag-now">Now</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Google Form intake questionnaire live</div><div class="task-note">Linked in bio via Linktree. Confirmation message set. Responses go to a Google Sheet.</div></div><div class="tag tag-now">Now</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Send intro message + card to first 3 former clients</div><div class="task-note">Personalise each message. Photo card attached. No pressure — just inform and open the door.</div></div><div class="tag tag-money">Revenue</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Brand Identity Document saved and filed</div><div class="task-note">The Word document generated. Keep it as your reference for all content and communication decisions.</div></div><div class="tag tag-now">Done ✓</div></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- PHASE 2 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 2</div>
+      <div class="phase-title">Content Rhythm — Build Authority</div>
+      <div class="phase-period">June – July 2026</div>
+    </div>
+    <div class="phase-goal"><strong>Goal:</strong> 3 posts per week consistently. First 12 posts complete. Stories running. Page looks established to any new visitor.</div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Complete posts 2–6 (educational series)</div><div class="task-note">Red flags in quotations · What acceptable finish means · Before approving a variation · Common handover mistakes · Case study (anonymous).</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Post 3x per week — Sunday, Tuesday, Thursday</div><div class="task-note">7pm Sunday · 12:30pm Tuesday · 8pm Thursday. Use scheduled posting via Meta Business Suite.</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Run a story poll every week</div><div class="task-note">One poll per week minimum. DM everyone who votes "yes" on any pain-point poll. These are warm leads.</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Post in 3 Qatar Facebook groups</div><div class="task-note">Qatar Expats · Qatar Real Estate · Doha Home Renovation. Brand story post first. One group per day, not all at once.</div></div><div class="tag tag-growth">Growth</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Send intro message to 10 more former clients</div><div class="task-note">Personalised. Different first line per message. Photo card attached. Spread over 2 weeks — not all at once.</div></div><div class="tag tag-money">Revenue</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Build Canva Template C — numbered checklist</div><div class="task-note">Dark background, large gold numbers, white text. Most shareable format for Qatar audience.</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Create first Instagram Highlight covers</div><div class="task-note">5 highlights: خدماتنا · كشف عيوب · نصائح · قصص عملاء · عن ميزان. Branded gold-on-dark covers.</div></div><div class="tag tag-content">Content</div></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- PHASE 3 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 3</div>
+      <div class="phase-title">First Revenue — Convert Enquiries</div>
+      <div class="phase-period">July – August 2026</div>
+    </div>
+    <div class="phase-goal"><strong>Goal:</strong> First paid project completed. Service delivery process tested. Client feedback received. Pricing validated.</div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Complete first paid consultation (QAR 300)</div><div class="task-note">Remote call. Written summary delivered. Document your process — you will repeat it many times.</div></div><div class="tag tag-money">Revenue</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Complete first site visit & snag review (QAR 800)</div><div class="task-note">Structured report with photos. Delivered within 48 hours. Keep a copy as an anonymised case study.</div></div><div class="tag tag-money">Revenue</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Create a service proposal template</div><div class="task-note">One-page PDF: scope, price, timeline, payment terms, disclaimer. Send after every first call.</div></div><div class="tag tag-now">Process</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Request first testimonial (anonymous)</div><div class="task-note">Ask 48 hours after report delivery. 2–3 sentences. Blur name. Publish as a story and highlight.</div></div><div class="tag tag-growth">Growth</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Build a simple report template in Word</div><div class="task-note">Branded Mizan header. Snag list table. Photo section. Recommendations. Disclaimer footer. Reuse for every project.</div></div><div class="tag tag-now">Process</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Review pricing after first 3 projects</div><div class="task-note">Is QAR 800 too low? Too high? Client reactions tell you. Adjust if needed — no need to announce it publicly.</div></div><div class="tag tag-money">Revenue</div></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- PHASE 4 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 4</div>
+      <div class="phase-title">Audience Growth — Expand Reach</div>
+      <div class="phase-period">September – October 2026</div>
+    </div>
+    <div class="phase-goal"><strong>Goal:</strong> 500 Instagram followers. Facebook page active. First referral from a client. Consistent weekly enquiry.</div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Activate Facebook page — start posting</div><div class="task-note">Cross-post same content from Instagram. No extra work needed. Link both via Meta Business Suite.</div></div><div class="tag tag-growth">Growth</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Publish first anonymous case study post</div><div class="task-note">"We found 23 snags after the contractor said it was complete." No names, no photos of the actual project. Pure text on branded card.</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Follow 200 accounts in Qatar real estate / interior design niche</div><div class="task-note">Follow relevant accounts. Comment genuinely on posts. Visibility without paid ads.</div></div><div class="tag tag-growth">Growth</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Publish first fully Arabic post series (4 posts)</div><div class="task-note">خليجي dialect. Targeting Qatari nationals specifically. These posts will reach a different audience than English content.</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Consider first paid Instagram boost — QAR 150–300</div><div class="task-note">Boost your best-performing post (most saves). Target: Qatar, age 30–55, interests: real estate, home renovation. Only after organic content is working.</div></div><div class="tag tag-growth">Growth</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Reach out to 5 Qatar interior designers for a referral relationship</div><div class="task-note">Designers often know clients with contractor problems. A mutual referral arrangement costs nothing.</div></div><div class="tag tag-growth">Growth</div></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- PHASE 5 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 5</div>
+      <div class="phase-title">Consolidation — System & Scale</div>
+      <div class="phase-period">November – December 2026</div>
+    </div>
+    <div class="phase-goal"><strong>Goal:</strong> Assess total income. Decide on commercial registration. Plan 2027. Brand is known, process is smooth, referrals are coming.</div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Review total Mizan income for 2026</div><div class="task-note">If monthly income consistently exceeds QAR 5,000 — time to seriously consider formal registration.</div></div><div class="tag tag-money">Revenue</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Consult a lawyer about Freelance License options</div><div class="task-note">Hukoomi freelance license or MEC technical consultancy registration. One session — get options and costs.</div></div><div class="tag tag-legal">Legal</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Publish a 2026 year-in-review post</div><div class="task-note">"Our first year." Anonymous numbers: projects completed, snags found, QAR saved for clients. Builds massive credibility.</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Decide: expand to TikTok or Snapchat?</div><div class="task-note">Only if you are willing to film site walkthroughs (cropped, no face). High growth potential but requires more effort.</div></div><div class="tag tag-growth">Growth</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Decide: connect Mizan to AMH Architects publicly?</div><div class="task-note">After a year of independent operation — you have the data to decide. No pressure either way.</div></div><div class="tag tag-legal">Strategic</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Plan content calendar for Q1 2027</div><div class="task-note">30 posts planned. Topics based on what performed best in 2026. Build it in one session — saves hours monthly.</div></div><div class="tag tag-content">Content</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Set 2027 revenue target</div><div class="task-note">Based on 2026 data. Realistic. Written down. Shared with no one — just your private benchmark.</div></div><div class="tag tag-money">Revenue</div></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- PRINCIPLES -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-badge">Always</div>
+      <div class="phase-title">Principles — Never Compromise</div>
+      <div class="phase-period">Every day</div>
+    </div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Reply to every DM and enquiry within 4 hours</div><div class="task-note">Speed of response = professionalism signal in Qatar market. Even a brief acknowledgement is enough.</div></div><div class="tag tag-now">Always</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Never skip a week of content</div><div class="task-note">3 posts per week. If life gets busy — 1 post is better than 0. Consistency beats perfection every time.</div></div><div class="tag tag-content">Always</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Every report delivered within 48 hours</div><div class="task-note">This is your reputation. One late report can cost you 10 referrals.</div></div><div class="tag tag-now">Always</div></div>
+
+    <div class="task"><div class="cb" onclick="toggle(this)"></div><div class="task-body"><div class="task-title">Keep Mizan identity separate from employer</div><div class="task-note">No crossover. No shared clients. No mentions of your current company. This protects both sides.</div></div><div class="tag tag-legal">Always</div></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo">مي<span>ز</span>ان</div>
+    <div class="footer-sub">Architecture & Advisory · Qatar</div>
+    <div class="footer-tag">Your project. Protected. — مشروعك. محمي.</div>
+  </div>
+
+</div>
+
+<script>
+function toggle(el) {
+  el.classList.toggle('done');
+  const titleEl = el.closest('.task').querySelector('.task-title');
+  titleEl.classList.toggle('done-text');
+  update();
+}
+function update() {
+  const all = document.querySelectorAll('.cb');
+  const done = document.querySelectorAll('.cb.done');
+  const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+  document.getElementById('pbfill').style.width = pct + '%';
+  document.getElementById('pbdone').textContent = done.length;
+  document.getElementById('pbtotal').textContent = all.length;
+}
+update();
+</script>
+</body>
+</html>
